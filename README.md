@@ -1,182 +1,89 @@
-# **Just InTime**
-### **Resilient Proxy-based Testing & Reliability Platform**
+# Just InTime - Resilient Proxy-based Testing Platform
 
-**Just InTime** is a **proxy-centric reliability platform** built to ensure that applications are not only **up and running**, but also **behave correctly**.  
-Instead of relying only on status codes, Just InTime checks both **system stability** and **business logic correctness** in parallel.
+## 🚀 The Reliability Revolution
+**Just InTime** is not just a proxy; it is a comprehensive **Resilient Proxy-based Testing Platform**. Unlike traditional monitoring tools that only check if a server is online ("Is it 200 OK?"), Just InTime validates the entire stack in real-time.
 
----
-
-## 🔍 **Problem Statement**
-
-In real-world systems, failures are not always obvious.
-
-- **Online but broken** (200 OK, wrong logic)
-- **Logically correct but unavailable** (crashes, timeouts)
-
-Most monitoring tools focus on only **one side**.
-
-**Just InTime is designed to handle both.**
+We introduce a **Dual-Layer Reliability** approach:
+1.  **Infrastructure Reliability**: Use our Intelligent Proxy to handle crashes, timeouts, and network failures instantly.
+2.  **Business Logic Reliability**: Use our AI Automation Engine to verify that the running code actually meets human requirements.
 
 ---
 
-## 🧠 **Core Idea**
+## 🏗️ Architecture
 
-Just InTime is based on a **Dual-Layer Reliability Model**:
+The system operates on two parallel tracks to ensure 100% confidence in your deployment:
 
-### **1. Infrastructure Reliability**
+### Track 1: The "Hard" Checks (Infrastructure)
+*   **Intelligent Proxy**: The gateway for all traffic. It intercepts requests and routes them to your primary backend.
+*   **Auto-Fallback**: If the primary backend returns a 5xx error or times out, the proxy *instantly* reroutes traffic to a secondary or test environment. The user never sees the error.
+*   **AI Watchdog (Agent)**: A background process that monitors error rates in real-time. If errors breach a threshold (e.g., >40%), it automatically triggers a "Kill Switch" to disable experimental features and restore system stability.
 
-Ensures user requests are served even when services **crash or fail**.
-
-### **2. Business Logic Reliability**
-
-Ensures deployed code actually **matches human-defined requirements**.
-
----
-
-## 🏗️ **System Architecture Overview**
-
-The platform runs on **two independent but coordinated tracks**.
+### Track 2: The "Soft" Checks (Business Logic)
+*   **Automation Hub**: A dashboard where developers define "Requirements" in plain English.
+*   **n8n Workflow Engine**: When requirements change, an automated workflow fetches the latest code fragments.
+*   **GenAI Validator (Gemini)**: The AI reads the code and evaluates it against the human requirements.
+*   **Result**: "PASS" or "FAIL" is reported back to the dashboard, ensuring that your code doesn't just run—it does what it's supposed to do.
 
 ---
 
-## **Track 1: Infrastructure Reliability (Hard Checks)**
+## 🛠️ Tech Stack
 
-### **Intelligent Proxy**
-
-- Acts as the **entry point** for all incoming traffic
-- Routes requests to the **primary backend service**
-
-### **Automatic Fallback**
-
-- Detects **5xx errors, crashes, and timeouts**
-- Instantly reroutes traffic to a **secondary or test environment**
-- Prevents users from **seeing server failures**
-
-### **Autonomous Monitoring Agent**
-
-- Continuously monitors **request failures and error rates**
-- Triggers a **kill-switch** when instability crosses a threshold
-- Automatically restores **system stability** without manual action
+*   **Frontend**: React 19, TailwindCSS v4, Vite (Dashboard)
+*   **Proxy Core**: Node.js, Express, Axios (Custom Proxy Logic)
+*   **AI & Automation**: Google Gemini 1.5 Flash, n8n, Webhooks
+*   **Microservices**: Node.js (Payment Service Example)
 
 ---
 
-## **Track 2: Business Logic Reliability (Soft Checks)**
+## 🚦 Key Features
 
-### **Requirement-Driven Validation**
+### 1. Zero-Downtime Fallback
+Never let a user see a 500 error again. Our proxy transparently retries requests on a backup server before the connection closes.
 
-- Developers define **business requirements in plain English**
-- Requirements describe **expected behavior**, not test cases
+### 2. Autonomous "Kill Switch"
+The "Self-Driving" aspect of the platform. The Agent watches logs so you don't have to. If things go wrong, it fixes the config automatically.
 
-### **Automation via n8n**
-
-- Requirement updates trigger **automated workflows**
-- Relevant backend code is **fetched dynamically**
-
-### **AI-based Logic Evaluation**
-
-- Code and requirements are sent to the **Gemini API**
-- AI checks **semantic alignment** between logic and intent
-- Returns a clear **PASS / FAIL** result with reasoning
-
-This ensures the system doesn’t just **run** — it **behaves as expected**.
+### 3. Logic-Aware Testing
+Most proxies don't know *what* your app does. Just InTime connects to n8n to validate the *semantics* of your code, not just the status codes.
 
 ---
 
-## 🤖 **Business Logic Validation – Implementation Details**
+## 🚀 Getting Started
 
-- Requirements are defined through the **dashboard**
-- An **n8n workflow** is triggered automatically
-- The workflow:
-  - Collects **relevant backend source files**
-  - Sends the **code and requirements** to the AI validator
-- AI evaluates **logical correctness**
-- Results are **stored and displayed** in the dashboard
+### Prerequisites
+-   Node.js (v18+)
+-   n8n (installed globally or via npx)
+-   Google Gemini API Key
 
-**Outcome:**  
-Early detection of **business logic regressions** without writing manual test cases.
+### Installation
 
----
+1.  **Clone & Install**
+    ```bash
+    git clone <repo-url>
+    cd ProxyServer
+    npm install
+    
+    # Install Microservices
+    cd "Just InTIme" && npm install
+    cd ../req-backend && npm install
+    cd ../payment_service && npm install
+    ```
 
-## 🚦 **Key Features**
+### Running the Platform
 
-### **Zero-Downtime Fallback**
-
-Users are protected from backend failures through **proxy-level rerouting**.
-
-### **Autonomous Kill-Switch**
-
-The system stabilizes itself by **disabling unstable services** when error thresholds are exceeded.
-
-### **Logic-Aware Testing**
-
-Validates **what the code does**, not just whether it responds.
-
----
-
-## 🛠️ **Tech Stack**
-
-- **Frontend**: React 19, TailwindCSS v4, Vite
-- **Proxy Core**: Node.js, Express, Axios
-- **Automation**: n8n, Webhooks
-- **AI Validation**: Google Gemini 1.5 Flash
-- **Microservices**: Node.js (example payment service)
+1.  **Start Proxy Core**: `node server.js`
+2.  **Start AI Agent**: `node agent.js`
+3.  **Start Dashboard**: `cd "Just InTIme" && npm run dev`
+4.  **Start Automation Backend**: `cd req-backend && node server.js`
+5.  **Start n8n**: `npx n8n start --tunnel`
 
 ---
+## 👤 My Contribution
 
-## 🚀 **Getting Started**
-
-### **Prerequisites**
-
-- **Node.js (v18+)**
-- **n8n** (via npx or global install)
-- **Google Gemini API Key**
-
----
-
-### **Installation**
-
-```bash
-git clone <repo-url>
-cd ProxyServer
-npm install
-
-# Install microservices
-cd "Just InTIme" && npm install
-cd ../req-backend && npm install
-cd ../payment_service && npm install
-
-
-## 👤 **My Contribution**
-
-- Designed and implemented **n8n-based automation workflows**
-- Integrated **Gemini API** for semantic business logic validation
-- Built the **autonomous monitoring agent** with kill-switch behavior
-- Implemented **proxy-level fallback and error-handling logic**
-
----
-
-## 🧪 **Use Cases**
-
-- **Safe deployment** of experimental features
-- **Preventing silent business logic regressions**
-- **Automated validation** of backend changes
-- **High-availability systems** with minimal manual monitoring
-
-## Running the Platform
-# Start Proxy Core
-node server.js
-
-# Start Monitoring Agent
-node agent.js
-
-# Start Dashboard
-cd "Just InTIme" && npm run dev
-
-# Start Automation Backend
-cd req-backend && node server.js
-
-# Start n8n
-npx n8n start --tunnel
+- Designed and implemented the **n8n-based automation workflows**
+- Integrated Gemini API for semantic business logic validation
+- Built the autonomous monitoring agent with kill-switch behavior
+- Implemented proxy-level fallback handling and error analysis
 
 ## 📄 License
 Built for innovation.
