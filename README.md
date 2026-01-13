@@ -21,15 +21,12 @@ Just InTime is designed to handle both.
 Just InTime is based on a Dual-Layer Reliability Model:
 
 1. Infrastructure Reliability
-
 Ensures user requests are served even when services crash or fail.
 
 2. Business Logic Reliability
-
 Ensures deployed code actually matches human-defined requirements.
 
 🏗️ System Architecture Overview
-
 The platform runs on two independent but coordinated tracks.
 
 Track 1: Infrastructure Reliability (Hard Checks)
